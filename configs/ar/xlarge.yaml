@@ -1,0 +1,6 @@
+# AR XLarge: 1280 dim, 32 layers, 20 heads, about 691M params.
+
+ARModel:
+    dim: 1280
+    layer_num: 32
+    heads: 20

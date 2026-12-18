@@ -1,0 +1,28 @@
+# Install the PyTorch CUDA wheels first using runs/setup_env.sh.
+
+# Training loop + dist + ckpt I/O
+accelerate==1.12.0
+safetensors==0.7.0
+omegaconf==2.3.0
+einops==0.8.1
+torchmetrics==1.8.2
+PyYAML==6.0.3
+
+# Numerics
+numpy==2.1.3
+scipy==1.16.3
+
+# Model profiling: FLOPs reporting at train startup (try/except guarded but
+# we pin it because the paper tables quote thop FLOPs).
+thop==0.1.1.post2209072238
+
+# Misc utilities
+Pillow==12.0.0
+requests==2.32.5
+tqdm==4.67.1
+wandb==0.23.1
+swanlab==0.10.2
+psutil==7.2.2
+torch-fidelity @ git+https://github.com/LTH14/torch-fidelity.git@bfe72b995473e4fee9351705d7b005f17442a4ca
+timm==1.0.27
+huggingface-hub>=0.34.0,<2.0

@@ -1,0 +1,9 @@
+image_size: 512
+codebook_size: 4096
+Encoder:
+    spatial_pyramid_token_counts: [16, 32, 64, 128, 256]
+    spatial_pyramid_grids: [1, 2, 4, 8, 16]
+ar_aux_layer: 2
+ar_aux_sampling_weight: 1.6
+cfg: 1.6
+eval_fid_ref_path: resources/fid/jit_in512_stats.npz

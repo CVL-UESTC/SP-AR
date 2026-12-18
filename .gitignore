@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+.env
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+
+# Released checkpoints (fetched from HF Hub, not tracked in source)
+/checkpoints/**/*.safetensors
+
+# Track resource sources, licenses and checksums.
+/resources/**/*.safetensors
+/resources/**/*.pth
+/resources/**/*.npz
+
+# Locally generated ImageNet validation reference PNGs and staging directories.
+/resources/fid/val_*_gt_images/
+/resources/fid/.val_*_gt_images*
+
+/tests/
+
+
+# OS / scratch
+*.log
+*.tmp
+*.bak
+
+
+# Ignore generated files under rFID
+rFID/**/*.[pP][nN][gG]
+rFID/**/*.[jJ][pP][gG]
+rFID/**/*.[nN][pP][yY]
+rFID/**/*.[nN][pP][zZ]
+
+gFID/**/*.[pP][nN][gG]
+gFID/**/*.[jJ][pP][gG]
+gFID/**/*.[nN][pP][yY]
+gFID/**/*.[nN][pP][zZ]
+
+gFID/**/**/*.[pP][nN][gG]
+gFID/**/**/*.[jJ][pP][gG]
+gFID/**/**/*.[nN][pP][yY]
+gFID/**/**/*.[nN][pP][zZ]
+
+outputs/**
+
+# Ignore symlinked log directory
+/train-log
+# Data
+/DATA
+
+# Local manuscript directory or symlink
+/ICLR-2027
+/NuanBaobao.github.io

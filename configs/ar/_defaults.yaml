@@ -1,0 +1,4 @@
+# Shared AR conditioning dimensions.
+ARModel:
+    cond_dim: ${cond_emb_dim}
+    cond_input_dim: ${num_classes}

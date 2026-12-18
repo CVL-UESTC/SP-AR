@@ -1,0 +1,2 @@
+# Base, 240 tokens. Uses the shared encoder, decoder and Base AR dimensions.
+cfg: 1.5

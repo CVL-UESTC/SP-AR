@@ -1,0 +1,7 @@
+# Used with configs/ar/xlarge.yaml.
+Decoder:
+    layer_num: 24
+    heads: 16
+    dim: 1024
+decoder_dino_align_layer: 4
+cfg: 1.5

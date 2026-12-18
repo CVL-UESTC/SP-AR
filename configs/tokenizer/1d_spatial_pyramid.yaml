@@ -1,0 +1,25 @@
+# Complete 1D tokenizer preset with spatially grouped latent queries.
+# Experiments may override the layout; the standalone baseline uses four levels.
+
+Encoder:
+    cond_dim: ${cond_emb_dim}
+    cond_input_dim: ${num_classes}
+    dim: ${dim}
+    layer_num: 12
+    heads: 12
+    spatial_pyramid_token_counts: [16, 32, 64, 128]
+    spatial_pyramid_grids: [1, 2, 4, 8]
+
+Quantizer:
+    codebook_size: ${codebook_size}
+    z_dim: ${z_dim}
+    dim: ${dim}
+    length: ${z_len}
+    vq_beta: 0.25
+
+Decoder:
+    cond_dim: ${cond_emb_dim}
+    cond_input_dim: ${num_classes}
+    dim: ${dim}
+    layer_num: 12
+    heads: 12

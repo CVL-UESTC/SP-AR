@@ -1,0 +1,33 @@
+# FDPT trains the AR from its EMA weights and freezes the EMA tokenizer.
+wandb_name: SP-AR-B-256-FDPT
+# Specify the initial AR .safetensors file and the frozen tokenizer directory.
+fdpt_init_ckpt_path: ???
+fdpt_tokenizer_ckpt_path: ???
+fdpt_resume_ckpt_path: ""
+
+# SP-AR-B-256. The 25K overlay supplies the schedule for L and 512px.
+batch_size: 256
+eval_batch_size: 200
+fdpt_max_steps: 5000
+lr_ar: 1.0e-6
+lr_ar_min: 1.0e-7
+warmup_steps: 1000
+fdpt_lr_horizon_steps: 5000
+ar_beta1: 0.9
+ar_beta2: 0.95
+weight_decay_ar: 0.0
+grad_clip_ar: 1.0
+fdpt_ema_beta: 0.999
+
+fdpt_inception_weights_path: resources/fid/weights-inception-2015-12-05-6726825d.pth
+fdpt_init_cache_root: train-log/tmp/fdpt_init_cache
+fdpt_num_samples: 50000
+fdpt_prepare_only: false
+fdpt_keep_eval_images: false
+
+save_dir: train-log/experiments/${wandb_name}
+tmp_dir: ${oc.env:EXPERIMENT_SAVE_DIR,${save_dir}}/tmp/fdpt
+log_freq: 25
+visualize_freq: 500
+ckpt_freq: 500
+eval_freq: 500

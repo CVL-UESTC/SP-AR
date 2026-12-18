@@ -1,0 +1,65 @@
+# Base config shared by every entrypoint.
+#
+# Canonical merge order:
+#   default -> ar/_defaults -> ar/<size> -> tokenizer/<preset>
+#   -> train/<stage> (for training)
+#   -> experiments/<name> -> CLI key=value overrides
+
+# Data
+data_dir: DATA/imagenet-1k/train
+eval_data_dir: DATA/imagenet-1k/val
+eval_fid_ref_path: resources/fid/jit_in256_stats.npz
+shared_gt_cache_dir: train-log/tmp/gt_cache
+
+# Image/token geometry
+image_size: 256
+num_channels: 3
+num_classes: 1001
+patch_size: 16
+
+# Shared architecture scalars referenced by model config blocks.
+dim: 768
+z_dim: 64
+cond_emb_dim: 32
+codebook_size: 16384
+
+# Runtime
+seed: 42
+precision: bf16
+use_tf32: True
+torch_compile: True
+num_workers: 8
+
+# A non-null layer adds the shallow AR head used by the 512px model.
+ar_aux_layer: null
+
+# GAN loss defaults
+GANLoss:
+    disc_dim: 64
+    disc_num_layers: 3
+    disc_in_channels: 3
+    lecam_loss_weight: 0.001
+    r1_weight: 0.01
+
+# EMA
+ae_ema_halflife: 1000
+ar_ema_halflife: 2500
+
+# Sampling
+cfg: 1.5
+# 1.0 exactly preserves final-layer logits; values above 1.0 extrapolate from
+# the shallow auxiliary logits toward the final-layer logits.
+ar_aux_sampling_weight: 1.0
+
+# Logging/checkpoints
+log_backend: ${oc.env:LOG_BACKEND,swanlab}
+tracking_new_run: False
+wandb_name: debug
+wandb_entity: ${oc.env:WANDB_ENTITY,null}
+swanlab_name: null
+swanlab_project: null
+swanlab_workspace: ${oc.env:SWANLAB_WORKSPACE,null}
+swanlab_dir: ${oc.env:SWANLAB_LOG_DIR,train-log/swanlab_runs}
+visualize_img_num: 8
+wandb_dir: ${oc.env:WANDB_DIR,train-log/wandb_runs}
+save_ckpt: True

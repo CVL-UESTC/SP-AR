@@ -1,0 +1,6 @@
+# AR Base: 768 dim, 12 layers, 12 heads.
+
+ARModel:
+    dim: 768
+    layer_num: 12
+    heads: 12

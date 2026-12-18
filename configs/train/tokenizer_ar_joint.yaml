@@ -1,0 +1,65 @@
+# Joint tokenizer + GAN + AR prior training in one step per image batch.
+# Encoder outputs are shared by reconstruction and AR prediction; GAN-D is
+# updated separately from the detached reconstruction in the same global step.
+
+# Batch and schedule
+batch_size: 256
+eval_batch_size: 200
+total_steps: 2000000
+exp_total_phase_steps: 0  # Optional absolute stop step; 0 runs the full LR schedule.
+
+# Learning rates/schedule
+lr_enc: 1e-4
+lr_dec: 1e-4
+lr_ar: 1e-4
+lr_gan_loss: 1e-4
+lr_enc_min: 1e-5
+lr_dec_min: 1e-5
+lr_ar_min: 1e-5
+lr_gan_loss_min: 1e-5
+warmup_steps: 20000
+peak_steps: 100000
+
+# Optimizer
+beta1: 0.0
+beta2: 0.99
+ar_beta1: 0.9
+ar_beta2: 0.99
+
+# Classifier-free guidance training
+label_drop_prob: 0.1
+
+# Weight decay
+weight_decay_enc: 0.0
+weight_decay_dec: 0.0
+weight_decay_ar: 3e-2
+weight_decay_gan: 1e-4
+
+# Loss weights
+l2_weight: 1.0
+lpips_weight: 1.0
+prior_ar_weight: 0.1
+ar_aux_loss_weight: 0.25
+gan_G_weight: 0.1
+gan_D_weight: 1.0
+entropy_loss_weight: 0.05  # Only used for the logged VQ loss.
+commitment_loss_weight: 1.0
+
+# Align decoder patch features to the frozen DINOv2-L teacher.
+decoder_dino_align_layer: 2   # zero-based decoder block
+decoder_dino_align_weight: 1.0
+decoder_dino_align_warmup_steps: 20000
+decoder_dino_align_model_name: vit_large_patch14_dinov2.lvd142m
+decoder_dino_align_pretrained_root: resources/timm
+decoder_dino_align_img_size: 224
+decoder_dino_align_patch_size: 14
+
+# Full joint training checkpoint. An empty path starts training from scratch.
+resume_ckpt_path: ""
+
+# Logging/checkpoints
+tmp_dir: ${oc.env:EXPERIMENT_SAVE_DIR,train-log/experiments/${wandb_name}}/tmp/fid_npz
+log_freq: 25
+visualize_freq: 25000
+ckpt_freq: 25000
+eval_freq: 25000
