@@ -27,7 +27,7 @@ SP-AR generates an image by sampling 16 global tokens one at a time, then genera
   <a href="https://nuanbaobao.github.io/SP-AR/#video">▶ Watch the paper presentation (4:30)</a>
 </p>
 
-<details>
+<details open>
 <summary>Method overview</summary>
 
 <p align="center">
