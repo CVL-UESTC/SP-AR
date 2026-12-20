@@ -1,4 +1,4 @@
-<h1 align="center">Learning Spatial-Pyramid Visual Representations for Autoregressive Image Generation</h1>
+<h1 align="center"><a href="https://nuanbaobao.github.io/SP-AR/">Learning Spatial-Pyramid Visual Representations for Autoregressive Image Generation</a></h1>
 
 <p align="center">
   <a href="https://openreview.net/profile?id=~Jinhua_Zhang1">Jinhua Zhang</a><sup>1</sup>,
@@ -23,7 +23,7 @@
 SP-AR generates an image by sampling 16 global tokens one at a time, then generating all tokens in each local pyramid level in parallel.
 
 <p align="center">
-  <a href="https://nuanbaobao.github.io/SP-AR/#video"><img src="assets/SP-AR-Loop.gif" width="704" alt="SP-AR generates a red fox by sampling global tokens sequentially and regional tokens in parallel at each level of the spatial pyramid."></a><br>
+  <a href="https://nuanbaobao.github.io/SP-AR/#video"><img src="assets/SP-AR-Loop.gif" width="900" alt="SP-AR generates a red fox by sampling global tokens sequentially and regional tokens in parallel at each level of the spatial pyramid."></a><br>
   <a href="https://nuanbaobao.github.io/SP-AR/#video">▶ Watch the paper presentation (4:30)</a>
 </p>
 
