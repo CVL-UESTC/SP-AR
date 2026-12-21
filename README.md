@@ -8,10 +8,11 @@
   <a href="https://openreview.net/profile?id=~Zihong_Zhang2">Zihong&nbsp;Zhang</a><sup>1</sup>,
   <a href="https://openreview.net/profile?id=~Xinchun_Ji2">Xinchun&nbsp;Ji</a><sup>2</sup>,
   <a href="https://openreview.net/profile?id=~Xun_Jiang1">Xun&nbsp;Jiang</a><sup>3</sup>,
-  <a href="https://openreview.net/profile?id=~Shuhang_Gu3">Shuhang&nbsp;Gu</a><sup>1</sup><br>
+  <a href="https://openreview.net/profile?id=~Shuhang_Gu3">Shuhang&nbsp;Gu</a><sup>1*</sup><br>
   <sup>1</sup>&nbsp;University of Electronic Science and Technology of China &ensp;
   <sup>2</sup>&nbsp;Chinese&nbsp;Academy&nbsp;of&nbsp;Sciences &ensp;
-  <sup>3</sup>&nbsp;Tongji&nbsp;University
+  <sup>3</sup>&nbsp;Tongji&nbsp;University<br>
+  <sup>*</sup>&nbsp;Corresponding author.
 </p>
 
 <p align="center">
