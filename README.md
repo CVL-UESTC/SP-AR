@@ -15,6 +15,7 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.30465"><img alt="arXiv 2612.30465" src="https://img.shields.io/badge/arXiv-2612.30465-B31B1B?logo=arxiv&amp;logoColor=white"></a>
   <a href="https://github.com/CVL-UESTC/SP-AR"><img alt="GitHub — Code" src="https://img.shields.io/badge/GitHub-Code-24292F?logo=github&amp;logoColor=white"></a>
   <a href="https://huggingface.co/CVLUESTC/SP-AR"><img alt="Hugging Face — Models" src="https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface"></a>
   <a href="https://openreview.net/forum?id=o6IsUtKlgQ"><img alt="OpenReview — Paper" src="https://img.shields.io/badge/OpenReview-Paper-8C1B13"></a>
@@ -324,10 +325,26 @@ EXPERIMENT_CONFIG=configs/experiments/SPAR-B-512.yaml,configs/train/ar_fdpt_25k.
 
 To evaluate your own checkpoints, use the joint tokenizer for [reconstruction](#reconstruction-rfid) and pair it with `generator_ema.safetensors` from joint training or FDPT for [generation](#generation-gfid-and-is). Set `RECON_DIR` and `OUTPUT_DIR` to fresh directories.
 
-## 📄 6. License
+## 📚 6. Citation
+
+```bibtex
+@inproceedings{zhang2027spar,
+  title     = {Learning Spatial-Pyramid Visual Representations
+               for Autoregressive Image Generation},
+  author    = {Zhang, Jinhua and Zhang, Leheng and Long, Wei and
+               Zhang, Zihong and Ji, Xinchun and Jiang, Xun and Gu, Shuhang},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  eprint    = {2612.30465},
+  archivePrefix = {arXiv},
+  url       = {https://openreview.net/forum?id=o6IsUtKlgQ}
+}
+```
+
+## 📄 7. License
 
 The repository uses [Apache 2.0](LICENSE) unless a file specifies a different license. [`sp_ar/dataset.py`](sp_ar/dataset.py) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See the [third-party code notices](THIRD_PARTY_NOTICES.md) and [resource licenses](resources/SOURCES.md).
 
-## 📩 7. Contact
+## 📩 8. Contact
 
 If you have any questions, feel free to reach out at [jinhua.zjh@gmail.com](mailto:jinhua.zjh@gmail.com).
