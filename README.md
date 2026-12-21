@@ -1,20 +1,22 @@
 <h1 align="center"><a href="https://nuanbaobao.github.io/SP-AR/">Learning Spatial-Pyramid Visual Representations for Autoregressive Image Generation</a></h1>
 
 <p align="center">
-  <a href="https://openreview.net/profile?id=~Jinhua_Zhang1">Jinhua Zhang</a><sup>1</sup>,
-  <a href="https://openreview.net/profile?id=~Leheng_Zhang2">Leheng Zhang</a><sup>1</sup>,
-  <a href="https://openreview.net/profile?id=~Wei_Long7">Wei Long</a><sup>1</sup>,
-  <a href="https://openreview.net/profile?id=~Zihong_Zhang2">Zihong Zhang</a><sup>1</sup>,
-  <a href="https://openreview.net/profile?id=~Xinchun_Ji2">Xinchun Ji</a><sup>2</sup>,
-  <a href="https://openreview.net/profile?id=~Xun_Jiang1">Xun Jiang</a><sup>3</sup>,
-  <a href="https://openreview.net/profile?id=~Shuhang_Gu3">Shuhang Gu</a><sup>1</sup><br>
-  <sup>1</sup> University of Electronic Science and Technology of China &nbsp; <sup>2</sup> Chinese Academy of Sciences &nbsp; <sup>3</sup> Tongji University
+  <strong>ICLR 2027</strong><br>
+  <a href="https://openreview.net/profile?id=~Jinhua_Zhang1">Jinhua&nbsp;Zhang</a><sup>1</sup>,
+  <a href="https://openreview.net/profile?id=~Leheng_Zhang2">Leheng&nbsp;Zhang</a><sup>1</sup>,
+  <a href="https://openreview.net/profile?id=~Wei_Long7">Wei&nbsp;Long</a><sup>1</sup>,
+  <a href="https://openreview.net/profile?id=~Zihong_Zhang2">Zihong&nbsp;Zhang</a><sup>1</sup>,
+  <a href="https://openreview.net/profile?id=~Xinchun_Ji2">Xinchun&nbsp;Ji</a><sup>2</sup>,
+  <a href="https://openreview.net/profile?id=~Xun_Jiang1">Xun&nbsp;Jiang</a><sup>3</sup>,
+  <a href="https://openreview.net/profile?id=~Shuhang_Gu3">Shuhang&nbsp;Gu</a><sup>1</sup><br>
+  <sup>1</sup>&nbsp;University of Electronic Science and Technology of China &ensp;
+  <sup>2</sup>&nbsp;Chinese&nbsp;Academy&nbsp;of&nbsp;Sciences &ensp;
+  <sup>3</sup>&nbsp;Tongji&nbsp;University
 </p>
 
 <p align="center">
-  <img alt="arXiv — coming soon" src="https://img.shields.io/static/v1?label=arXiv&amp;message=coming%20soon&amp;color=B31B1B&amp;logo=arxiv&amp;logoColor=white">
-  <a href="https://github.com/CVL-UESTC/SP-AR.git"><img alt="GitHub — CVL-UESTC/SP-AR" src="https://img.shields.io/static/v1?label=GitHub&amp;message=CVL-UESTC%2FSP-AR&amp;color=24292F&amp;logo=github&amp;logoColor=white"></a>
-  <a href="https://huggingface.co/CVLUESTC/SP-AR"><img alt="Hugging Face — CVLUESTC/SP-AR" src="https://img.shields.io/static/v1?label=Hugging%20Face&amp;message=CVLUESTC%2FSP-AR&amp;color=FFD21E&amp;logo=huggingface"></a>
+  <a href="https://github.com/CVL-UESTC/SP-AR"><img alt="GitHub — Code" src="https://img.shields.io/badge/GitHub-Code-24292F?logo=github&amp;logoColor=white"></a>
+  <a href="https://huggingface.co/CVLUESTC/SP-AR"><img alt="Hugging Face — Models" src="https://img.shields.io/badge/Hugging%20Face-Models-FFD21E?logo=huggingface"></a>
   <a href="https://openreview.net/forum?id=o6IsUtKlgQ"><img alt="OpenReview — Paper" src="https://img.shields.io/badge/OpenReview-Paper-8C1B13"></a>
   <a href="https://nuanbaobao.github.io/SP-AR/"><img alt="SP-AR project page" src="https://img.shields.io/badge/Project-Page-6A9F26"></a>
   <a href="https://nuanbaobao.github.io/SP-AR/#video"><img alt="Video — 4:30" src="https://img.shields.io/badge/Video-4%3A30-E53935?logo=youtube&amp;logoColor=white"></a>
@@ -47,25 +49,33 @@ conda activate sp-ar
 
 ## 📦 2. Data and downloads
 
-Download and verify all three [checkpoints](https://huggingface.co/CVLUESTC/SP-AR/tree/main/checkpoints). The [single-class demo](#single-class-demo) only needs the three files for your chosen model.
+The [single-class demo](#single-class-demo) only needs one model. You can skip ImageNet and the training and evaluation resources.
+
+Download and verify [all three models](https://huggingface.co/CVLUESTC/SP-AR/tree/main/checkpoints).
 
 ```bash
-hf download CVLUESTC/SP-AR --include "checkpoints/*/*.safetensors" --local-dir .
+hf download CVLUESTC/SP-AR \
+  --include "checkpoints/*/*.safetensors" \
+  --local-dir .
 (cd checkpoints && sha256sum -c SHA256SUMS)
 ```
 
 Download the [training and evaluation resources](https://huggingface.co/CVLUESTC/SP-AR/tree/main/resources). Joint training and reconstruction also require VGG16 from PyTorch. See [sources and licenses](resources/SOURCES.md).
 
 ```bash
-hf download CVLUESTC/SP-AR --include "resources/*/*" --local-dir .
-curl -fL --retry 3 https://download.pytorch.org/models/vgg16-397923af.pth \
+hf download CVLUESTC/SP-AR \
+  --include "resources/*/*" \
+  --local-dir .
+curl -fL --retry 3 \
+  https://download.pytorch.org/models/vgg16-397923af.pth \
   -o resources/lpips/vgg16-397923af.pth
 (cd resources && sha256sum -c SHA256SUMS)
 ```
 
 For ImageNet-1K, place training and validation images in one subdirectory per class as shown below.
 
-### Repository layout
+<details>
+<summary><strong>Repository layout</strong></summary>
 
 ```text
 SP-AR/
@@ -122,27 +132,41 @@ SP-AR/
     └── licenses/                        # 3 license files
 ```
 
+</details>
+
 ## 🗂️ 3. Checkpoints and results
 
-Class-conditional ImageNet results reported in the paper. Tokenizer parameters are shown as encoder + decoder. Lower FID and higher IS are better.
+Class-conditional ImageNet results from the paper. Select a model to view its weights. Tokenizer parameters are shown as encoder + decoder. Lower FID and higher IS are better.
 
 | Model |  Tokenizer | Tokens | rFID ↓ | AR | Gen. rounds | W/O CFG · gFID ↓ / IS ↑ | W/ CFG · gFID ↓ / IS ↑ |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| SP-AR-B-256 | 88M + 88M | 240 | 1.58 | 114M | 16 + 3 | 2.78 / 178.2 | 1.59 / 254.4 |
-| SP-AR-L-256 | 88M + 308M | 240 | 1.34 | 691M | 16 + 3 | 1.96 / 232.9 | 1.21 / 283.1 |
-| SP-AR-B-512 | 88M + 88M | 496 | 2.46 | 98M | 16 + 4 | 3.10 / 165.9 | 1.71 / 258.2 |
+| [SP-AR-B-256](https://huggingface.co/CVLUESTC/SP-AR/tree/main/checkpoints/SPAR-B-256) | 88M + 88M | 240 | 1.58 | 114M | 16 + 3 | 2.78 / 178.2 | 1.59 / 254.4 |
+| [SP-AR-L-256](https://huggingface.co/CVLUESTC/SP-AR/tree/main/checkpoints/SPAR-L-256) | 88M + 308M | 240 | 1.34 | 691M | 16 + 3 | 1.96 / 232.9 | 1.21 / 283.1 |
+| [SP-AR-B-512](https://huggingface.co/CVLUESTC/SP-AR/tree/main/checkpoints/SPAR-B-512) | 88M + 88M | 496 | 2.46 | 98M | 16 + 4 | 3.10 / 165.9 | 1.71 / 258.2 |
 
 <p align="center">
-  <a href="assets/sample_512.pdf"><img src="assets/sample_512.jpg" width="800" alt="Examples generated by SP-AR at 512 × 512, including animals and landscapes"></a>
+  <a href="assets/sample_512.pdf"><img src="assets/sample_512.jpg" width="900" alt="Examples generated by SP-AR at 512 × 512, including animals and landscapes"></a>
 </p>
 
 ### Single-class demo
 
-Generate 16 images of ImageNet class 980. The generation launcher defaults to GPU 0. The grid is saved to `outputs/SPAR-B-256/generation/class980-cfg2.0/grid.png`.
+If you skipped the full download, fetch and verify just the three weights for SP-AR-B-256.
 
 ```bash
-model=SPAR-B-256    # SPAR-B-256 / SPAR-L-256 / SPAR-B-512
-ar_size=base        # base / xlarge / base
+hf download CVLUESTC/SP-AR \
+  --include "checkpoints/SPAR-B-256/*.safetensors" \
+  --local-dir .
+(
+  cd checkpoints &&
+    grep 'SPAR-B-256/' SHA256SUMS | sha256sum -c -
+)
+```
+
+Generate 16 images of ImageNet class 980 on GPU 0. The grid is saved to `outputs/SPAR-B-256/generation/class980-cfg2.0/grid.png`.
+
+```bash
+model=SPAR-B-256  # or SPAR-L-256 / SPAR-B-512
+ar_size=base      # xlarge for SPAR-L-256
 ckpt="checkpoints/$model"
 cfg=2.0
 class_id=980
@@ -150,7 +174,10 @@ class_id=980
 GPU_IDS=0 AR_SIZE="$ar_size" \
   EXPERIMENT_CONFIG="configs/experiments/$model.yaml" \
   TOKENIZER_CKPT="$ckpt" \
-  bash runs/ar_gen.sh "$ckpt/generator_ema.safetensors" --class-id "$class_id" "cfg=$cfg" --num-samples 16
+  bash runs/ar_gen.sh \
+    "$ckpt/generator_ema.safetensors" \
+    --class-id "$class_id" \
+    "cfg=$cfg" --num-samples 16
 ```
 
 ## 📊 4. Evaluation
@@ -170,15 +197,19 @@ score() {
   local model="$1" ar_size="$2" cfg="$3"
   shift 3
   local ckpt="checkpoints/$model"
-  GPU_IDS=0,1,2,3,4,5,6,7 BATCH_SIZE=25 TOKENIZER_CKPT="$ckpt" \
-    EXPERIMENT_CONFIG="configs/experiments/$model.yaml" AR_SIZE="$ar_size" \
-    bash runs/ar_gen.sh "$ckpt/generator_ema.safetensors" cfg="$cfg" "$@"
+  GPU_IDS=0,1,2,3,4,5,6,7 BATCH_SIZE=25 \
+    TOKENIZER_CKPT="$ckpt" AR_SIZE="$ar_size" \
+    EXPERIMENT_CONFIG="configs/experiments/$model.yaml" \
+    bash runs/ar_gen.sh \
+      "$ckpt/generator_ema.safetensors" \
+      cfg="$cfg" "$@"
 }
 
 # Without classifier-free guidance
 score SPAR-B-256 base   0 topK=900 topP=0.96
 score SPAR-L-256 xlarge 0 topK=900 topP=0.96
-score SPAR-B-512 base   0 topK=900 topP=0.96 ar_aux_sampling_weight=2.0
+score SPAR-B-512 base   0 topK=900 topP=0.96 \
+  ar_aux_sampling_weight=2.0
 
 # With classifier-free guidance
 score SPAR-B-256 base   1.5
@@ -192,8 +223,10 @@ Reconstruct 50 images per GPU (400 per batch). Results go to `outputs/<model>/re
 
 ```bash
 for model in SPAR-B-256 SPAR-L-256 SPAR-B-512; do
-  BATCH_SIZE=50 EXPERIMENT_CONFIG="configs/experiments/$model.yaml" EMA=true \
-    bash runs/reconstruct.sh 0,1,2,3,4,5,6,7 "checkpoints/$model"
+  BATCH_SIZE=50 EMA=true \
+    EXPERIMENT_CONFIG="configs/experiments/$model.yaml" \
+    bash runs/reconstruct.sh 0,1,2,3,4,5,6,7 \
+      "checkpoints/$model"
 done
 ```
 
@@ -203,7 +236,8 @@ This quick benchmark uses random weights on one GPU, so no checkpoint download i
 
 ```bash
 for model in SPAR-B-256 SPAR-L-256 SPAR-B-512; do
-  CUDA_VISIBLE_DEVICES=0 python benchmark_generation.py --model "$model"
+  CUDA_VISIBLE_DEVICES=0 \
+    python benchmark_generation.py --model "$model"
 done
 ```
 
@@ -224,8 +258,10 @@ Before FDPT, set `JOINT_CKPT` to the matching joint training checkpoint director
 Train the tokenizer and Base AR jointly from scratch on 256×256 images.
 
 ```bash
-AR_SIZE=base RUN_NAME=SP-AR-B-256 EXPERIMENT_CONFIG=configs/experiments/SPAR-B-256.yaml \
-  bash runs/train.sh 0,1,2,3,4,5,6,7 exp_total_phase_steps=750000 eval_batch_size=200
+AR_SIZE=base RUN_NAME=SP-AR-B-256 \
+EXPERIMENT_CONFIG=configs/experiments/SPAR-B-256.yaml \
+  bash runs/train.sh 0,1,2,3,4,5,6,7 \
+    exp_total_phase_steps=750000 eval_batch_size=200
 ```
 
 Freeze the tokenizer and fine-tune the AR for 5,000 FDPT steps.
@@ -234,9 +270,10 @@ Freeze the tokenizer and fine-tune the AR for 5,000 FDPT steps.
 RUN_NAME=SP-AR-B-256-FDPT \
 EXPERIMENT_CONFIG=configs/experiments/SPAR-B-256.yaml \
   bash runs/train_fdpt.sh 0,1,2,3,4,5,6,7 \
-  batch_size=256 eval_batch_size=200 fdpt_max_steps=5000 \
-  fdpt_init_ckpt_path="${JOINT_CKPT:?set JOINT_CKPT}/generator_ema.safetensors" \
-  fdpt_tokenizer_ckpt_path="$JOINT_CKPT"
+    batch_size=256 eval_batch_size=200 \
+    fdpt_max_steps=5000 \
+    fdpt_init_ckpt_path="${JOINT_CKPT:?set JOINT_CKPT}/generator_ema.safetensors" \
+    fdpt_tokenizer_ckpt_path="$JOINT_CKPT"
 ```
 
 ### SP-AR-L-256
@@ -244,8 +281,10 @@ EXPERIMENT_CONFIG=configs/experiments/SPAR-B-256.yaml \
 Train the tokenizer and XLarge AR jointly from scratch on 256×256 images.
 
 ```bash
-AR_SIZE=xlarge RUN_NAME=SP-AR-L-256 EXPERIMENT_CONFIG=configs/experiments/SPAR-L-256.yaml \
-  bash runs/train.sh 0,1,2,3,4,5,6,7 exp_total_phase_steps=750000 eval_batch_size=200
+AR_SIZE=xlarge RUN_NAME=SP-AR-L-256 \
+EXPERIMENT_CONFIG=configs/experiments/SPAR-L-256.yaml \
+  bash runs/train.sh 0,1,2,3,4,5,6,7 \
+    exp_total_phase_steps=750000 eval_batch_size=200
 ```
 
 Freeze the tokenizer and fine-tune the AR for 10,000 FDPT steps.
@@ -254,9 +293,10 @@ Freeze the tokenizer and fine-tune the AR for 10,000 FDPT steps.
 AR_SIZE=xlarge RUN_NAME=SP-AR-L-256-FDPT \
 EXPERIMENT_CONFIG=configs/experiments/SPAR-L-256.yaml,configs/train/ar_fdpt_25k.yaml \
   bash runs/train_fdpt.sh 0,1,2,3,4,5,6,7 \
-  batch_size=128 eval_batch_size=200 fdpt_max_steps=10000 \
-  fdpt_init_ckpt_path="${JOINT_CKPT:?set JOINT_CKPT}/generator_ema.safetensors" \
-  fdpt_tokenizer_ckpt_path="$JOINT_CKPT"
+    batch_size=128 eval_batch_size=200 \
+    fdpt_max_steps=10000 \
+    fdpt_init_ckpt_path="${JOINT_CKPT:?set JOINT_CKPT}/generator_ema.safetensors" \
+    fdpt_tokenizer_ckpt_path="$JOINT_CKPT"
 ```
 
 ### SP-AR-B-512
@@ -264,8 +304,10 @@ EXPERIMENT_CONFIG=configs/experiments/SPAR-L-256.yaml,configs/train/ar_fdpt_25k.
 Train the tokenizer and Base AR jointly from scratch on 512×512 images. The auxiliary head after the third AR block uses a cross-entropy weight of 0.25 relative to the main head.
 
 ```bash
-AR_SIZE=base RUN_NAME=SP-AR-B-512 EXPERIMENT_CONFIG=configs/experiments/SPAR-B-512.yaml \
-  bash runs/train.sh 0,1,2,3,4,5,6,7 exp_total_phase_steps=750000 eval_batch_size=200
+AR_SIZE=base RUN_NAME=SP-AR-B-512 \
+EXPERIMENT_CONFIG=configs/experiments/SPAR-B-512.yaml \
+  bash runs/train.sh 0,1,2,3,4,5,6,7 \
+    exp_total_phase_steps=750000 eval_batch_size=200
 ```
 
 Freeze the tokenizer and fine-tune the AR for 10,000 FDPT steps.
@@ -274,9 +316,10 @@ Freeze the tokenizer and fine-tune the AR for 10,000 FDPT steps.
 RUN_NAME=SP-AR-B-512-FDPT \
 EXPERIMENT_CONFIG=configs/experiments/SPAR-B-512.yaml,configs/train/ar_fdpt_25k.yaml \
   bash runs/train_fdpt.sh 0,1,2,3,4,5,6,7 \
-  batch_size=128 eval_batch_size=200 fdpt_max_steps=10000 \
-  fdpt_init_ckpt_path="${JOINT_CKPT:?set JOINT_CKPT}/generator_ema.safetensors" \
-  fdpt_tokenizer_ckpt_path="$JOINT_CKPT"
+    batch_size=128 eval_batch_size=200 \
+    fdpt_max_steps=10000 \
+    fdpt_init_ckpt_path="${JOINT_CKPT:?set JOINT_CKPT}/generator_ema.safetensors" \
+    fdpt_tokenizer_ckpt_path="$JOINT_CKPT"
 ```
 
 To evaluate your own checkpoints, use the joint tokenizer for [reconstruction](#reconstruction-rfid) and pair it with `generator_ema.safetensors` from joint training or FDPT for [generation](#generation-gfid-and-is). Set `RECON_DIR` and `OUTPUT_DIR` to fresh directories.
