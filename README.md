@@ -329,16 +329,11 @@ To evaluate your own checkpoints, use the joint tokenizer for [reconstruction](#
 ## 📚 6. Citation
 
 ```bibtex
-@inproceedings{zhang2027spar,
-  title     = {Learning Spatial-Pyramid Visual Representations
-               for Autoregressive Image Generation},
-  author    = {Zhang, Jinhua and Zhang, Leheng and Long, Wei and
-               Zhang, Zihong and Ji, Xinchun and Jiang, Xun and Gu, Shuhang},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2027},
-  eprint    = {2612.30465},
-  archivePrefix = {arXiv},
-  url       = {https://openreview.net/forum?id=o6IsUtKlgQ}
+@article{zhang2026learning,
+  title={Learning Spatial-Pyramid Visual Representations for Autoregressive Image Generation},
+  author={Zhang, Jinhua and Zhang, Leheng and Long, Wei and Zhang, Zihong and Ji, Xinchun and Jiang, Xun and Gu, Shuhang},
+  journal={arXiv preprint arXiv:2612.30465},
+  year={2026}
 }
 ```
 
