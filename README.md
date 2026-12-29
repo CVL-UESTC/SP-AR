@@ -245,6 +245,8 @@ done
 
 ## 🚀 5. Joint training and FDPT
 
+After joint training, we apply Fréchet Distributional Post-Training (FDPT) following [FDPT-AR](https://github.com/CVL-UESTC/FDPT-AR) (AAAI 2027), updating only the AR generator while keeping the tokenizer frozen.
+
 Both `batch_size` and `eval_batch_size` are global across eight GPUs. Joint training uses 256 images per step. The joint runs stop at 750,000 steps (about 150 epochs) while keeping the 2M-step learning rate schedule.
 
 Each launch creates a separate run directory under `train-log/experiments/<RUN_NAME>/` for checkpoints and temporary evaluation images. Runs can reuse the validation reference images and FDPT initialization cache.
